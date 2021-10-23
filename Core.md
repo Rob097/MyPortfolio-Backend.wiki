@@ -6,8 +6,8 @@ Hi, this is a sum-up file of utils folder of core module 📖
 ## Properties
 
 The properties class is divided in two macro uses. 
-✔ The first one is by calling the default constructor. With this approach you'll have at your disposal all the constants declared in the class and nothing else.
-✔ The second one is more interesting and in order to use it you'll have to instantiate the class by its custom constructor.
+1. The first one is by calling the default constructor. With this approach you'll have at your disposal all the constants declared in the class and nothing else.
+2. The second one is more interesting and in order to use it you'll have to instantiate the class by its custom constructor.
   Passing a string in the constructor, the Properties class will automatically search in resources folder of Sec-Auth-Conf module the .properties file called as the parameter.
   With this approach you'll have at your disposal all the constants and also all the properties defined into the .properties that you chose to load.
  
