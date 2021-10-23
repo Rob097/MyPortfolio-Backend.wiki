@@ -12,7 +12,7 @@ The properties class is divided in two macro uses.
   With this approach you'll have at your disposal all the constants and also all the properties defined into the .properties that you chose to load.
  
 ## Utils
-
+All the files in the Utils folder are classed that contains a lot of methods to simplify coding complex functions. For instance regarding dates or null pointer ecc...
 
 ## Transactions
 The transactions are a core functionality and it's build to be very customizable.
@@ -51,7 +51,7 @@ The PSB class implements AutoCloseable so, in our repository, we have to put our
 
 The class used for our Transaction Process are:
 * [PortfolioContextListener](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/java/PortfolioContextListener.java): Custom Listener to init the connection Pool
-* [ContextListener](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/java/ContextListener.java) Listener extended by PortfolioContextListener
+* [ContextListener](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/java/ContextListener.java) Listener extended by PortfolioContextListener and called thanks to the Bean defined in the module Sec-Auth-Conf [WebConfig](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Sec-Auth-Conf/src/main/java/com/rob/security/configuration/WebConfig.java)
 * [SessionObject](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/java/SessionObject.java): Extended by PreparedStatementBuilder
 * [PreparedStatementBuilder](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/db/PreparedStatementBuilder.java): Special Class to build dynamic query. It calls all the commands to open the connection, execute the query, close the connection.
 * [SqlDataSource](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/db/SqlDataSource.java): Init the connectionPool and contains the singletone instnce of the custom SqlDataSource
