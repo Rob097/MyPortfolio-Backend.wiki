@@ -38,6 +38,21 @@ To finish the process, the DTO will be send to FE incapsulated into a ResponseEn
 ### POST and PUT requests
 These two types of requests work really similar to the other two but they have some different points.
 The first thing is that our RS will receive not just some path parameters but also a body.
-An R-entiy (DTO) will be formed by the body and so we'll have to call a *Mapper* to map our DTO into a valid ValueObject.
+An R-Entiy (DTO) will be formed by the body and so we'll have to call a *Mapper* to map our DTO into a valid ValueObject.
 The second thing is that often we wont go directly into the repository but instead from the RS we'll call a service where we'll build all our business logic.
 Inside here we'll call our repository and the next passages are the same as for the GET.
+
+### DB Transactions
+Building our application, a listener will be triggered: PortfolioContextListener. This listener will valorize the connectionPool creating a custom dataSource inside _SqlDataSource.getDataSource()_.
+
+When we are in our repository we create a special class called **PreparedStatementBuilder** which we instantiate inside our ManagerQuery. This class is not a simple String Builder that concatenates strings, is also a fundamental part of our transaction process. This class in fact bind dynamically variables creating an INLINE query.
+
+The PSB class implements AutoCloseable so, in our repository, we have to put our PSB inside a try catch in the () of the try in order to close the borrowed connection after the transaction's complete.
+
+The class used for our Transaction Process are:
+* [PortfolioContextListener](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/java/PortfolioContextListener.java): Custom Listener to init the connection Pool
+* [ContextListener](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/java/ContextListener.java) Listener extended by PortfolioContextListener
+*[SessionObject](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/java/SessionObject.java): Extended by PreparedStatementBuilder
+*[PreparedStatementBuilder](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/db/PreparedStatementBuilder.java): Special Class to build dynamic query. It calls all the commands to open the connection, execute the query, close the connection.
+*[SqlDataSource](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/db/SqlDataSource.java): Init the connectionPool and contains the singletone instnce of the custom SqlDataSource
+*[SqlConnection](https://github.com/Rob097/MyPortfolio-Backend/blob/ace0edb8f321153c1cb10d05e3d6bd45dde6abb4/Core/src/main/java/com/rob/core/utils/db/SqlConnection.java): Represents the custom class of the connection to the DB.
