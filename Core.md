@@ -1,0 +1,1 @@
+This section is reserved for the documentation of the **CORE** module.
